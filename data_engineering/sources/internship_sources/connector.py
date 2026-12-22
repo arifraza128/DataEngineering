@@ -1,0 +1,53 @@
+"""Authorized curated Internship source connector (Phase 2.6)."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from datetime import datetime
+from typing import Any
+
+from data_engineering.sources.base import BaseSourceConnector, RawOpportunityEnvelope
+
+
+class InternshipSourceConnector(BaseSourceConnector):
+    """Connector interface for authorized internship feeds or admin-curated records."""
+
+    source_id = "internship_feed"
+    source_name = "Curated Internship Sources"
+    default_category = "internship"
+
+    def __init__(self, records: list[dict[str, Any]] | None = None) -> None:
+        self._records = records or []
+
+    def fetch_records(
+        self,
+        *,
+        limit: int | None = None,
+        since: datetime | None = None,
+        category: str | None = None,
+    ) -> Iterator[RawOpportunityEnvelope]:
+        for idx, rec in enumerate(self._records, start=1):
+            yield RawOpportunityEnvelope(
+                source_id=self.source_id,
+                source_name=self.source_name,
+                source_category="internships",
+                source_opportunity_id=str(rec.get("id") or f"intern_{idx}"),
+                payload=rec,
+                source_url=rec.get("sourceUrl") or rec.get("applicationUrl"),
+                is_synthetic=bool(rec.get("isSynthetic", False)),
+                data_environment=str(rec.get("dataEnvironment", "production")),
+            )
+            if limit is not None and idx >= limit:
+                return
+
+    def map_to_canonical_dict(self, envelope: RawOpportunityEnvelope) -> dict[str, Any]:
+        p = dict(envelope.payload)
+        p.setdefault("sourceOpportunityId", envelope.source_opportunity_id)
+        p.setdefault("sourceId", envelope.source_id)
+        p.setdefault("sourceName", envelope.source_name)
+        p.setdefault("sourceCategory", envelope.source_category)
+        p.setdefault("category", self.default_category)
+        p.setdefault("employmentType", "internship")
+        p["isSynthetic"] = envelope.is_synthetic
+        p["dataEnvironment"] = envelope.data_environment
+        return p

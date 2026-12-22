@@ -1,0 +1,43 @@
+{
+  "title": "Job Master Data Engineering Pipeline",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Total Records Published",
+      "targets": [{ "expr": "job_master_records_published_total" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Total Records Rejected",
+      "targets": [{ "expr": "job_master_records_rejected_total" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Duplicates Detected",
+      "targets": [{ "expr": "job_master_duplicates_detected_total" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Under Review / Quarantined",
+      "targets": [{ "expr": "job_master_records_under_review_total" }]
+    },
+    {
+      "id": 5,
+      "type": "gauge",
+      "title": "Last Pipeline Duration (s)",
+      "targets": [{ "expr": "job_master_last_pipeline_duration_seconds" }]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Source Volumes",
+      "targets": [{ "expr": "job_master_source_records_total" }]
+    }
+  ]
+}
