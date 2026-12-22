@@ -1,0 +1,19 @@
+services:
+  data-engineering-api:
+    image: ${ECR_IMAGE_URI:-job-master-data-engineering:latest}
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../.env
+    environment:
+      APP_ENV: production
+      DATA_ENVIRONMENT: production
+    restart: always
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

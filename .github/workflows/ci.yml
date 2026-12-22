@@ -1,0 +1,34 @@
+name: Job Master Data Engineering CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Code quality & syntax checks
+        run: |
+          python -m compileall data_engineering
+          ruff check data_engineering
+
+      - name: Run unit, integration, e2e & security test suite
+        run: python -m unittest discover -s data_engineering/tests -p "test_*.py" -v
+
+      - name: Validate Docker build
+        run: docker build -f docker/Dockerfile -t job-master-data-engineering:ci .

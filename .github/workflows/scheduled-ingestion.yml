@@ -1,0 +1,44 @@
+name: Scheduled Opportunity Ingestion
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run pipeline without writing to production DB"
+        type: boolean
+        default: true
+      limit:
+        description: "Max records per source"
+        type: string
+        default: "500"
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run ingestion pipeline
+        env:
+          APP_ENV: staging
+          DATA_ENVIRONMENT: test
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          GREENHOUSE_BOARDS: ${{ secrets.GREENHOUSE_BOARDS }}
+          LEVER_SITES: ${{ secrets.LEVER_SITES }}
+        run: |
+          python -m data_engineering.scripts.run_pipeline \
+            --synthetic-count "${{ github.event.inputs.limit || '500' }}" \
+            ${{ github.event.inputs.dry_run == 'false' && '' || '--dry-run' }}
