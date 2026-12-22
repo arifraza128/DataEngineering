@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from data_engineering.ingestion.source_manager import SourceManager
@@ -11,7 +11,7 @@ from data_engineering.sources.base import RawOpportunityEnvelope
 
 def generate_run_id(sequence: int = 1, now: datetime | None = None) -> str:
     """Generate run_id matching specification format: ingestion_YYYYMMDD_NNN."""
-    dt = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    dt = (now or datetime.now(UTC)).astimezone(UTC)
     return f"ingestion_{dt.strftime('%Y%m%d')}_{sequence:03d}"
 
 

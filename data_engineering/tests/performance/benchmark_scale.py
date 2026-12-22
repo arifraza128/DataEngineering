@@ -43,8 +43,7 @@ def benchmark_opportunity_scale(total_records: int, chunk_size: int = 5_000) -> 
         dedup = deduper.deduplicate(val.accepted)
         total_duplicates += len(dedup.duplicates)
         cur_rss = proc.memory_info().rss
-        if cur_rss > peak_rss:
-            peak_rss = cur_rss
+        peak_rss = max(peak_rss, cur_rss)
 
     elapsed = round(time.perf_counter() - t0, 3)
 

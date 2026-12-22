@@ -5,8 +5,9 @@ from __future__ import annotations
 import csv
 import json
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from data_engineering.schemas.ingestion_record import IngestionRunRecord
 from data_engineering.schemas.opportunity import OpportunitySchema

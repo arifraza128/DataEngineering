@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import hashlib
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from data_engineering.schemas.opportunity import OpportunityStatus
@@ -34,7 +34,7 @@ def build_opportunity_id(source_id: str, source_opportunity_id: str) -> str:
 
 def transform_opportunity(raw: dict[str, Any], now: datetime | None = None) -> dict[str, Any]:
     """Deterministically clean and standardize a raw mapped opportunity dict."""
-    ts = now or datetime.now(timezone.utc)
+    ts = now or datetime.now(UTC)
     source_id = clean_text_field(str(raw.get("sourceId") or "unknown_source"))
     source_opp_id = clean_text_field(str(raw.get("sourceOpportunityId") or ""))
     source_name = clean_text_field(str(raw.get("sourceName") or source_id))

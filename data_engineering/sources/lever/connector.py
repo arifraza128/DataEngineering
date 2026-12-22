@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
-from typing import Any, Callable, Iterator
+from collections.abc import Callable, Iterator
+from datetime import UTC, datetime
+from typing import Any
 
 import httpx
 
@@ -56,7 +57,7 @@ class LeverConnector(BaseSourceConnector):
             for item in postings:
                 created_ms = item.get("createdAt")
                 if since and isinstance(created_ms, (int, float)):
-                    created_dt = datetime.fromtimestamp(created_ms / 1000.0, tz=timezone.utc)
+                    created_dt = datetime.fromtimestamp(created_ms / 1000.0, tz=UTC)
                     if created_dt < since:
                         continue
                 enriched = dict(item)
@@ -78,7 +79,7 @@ class LeverConnector(BaseSourceConnector):
         cats = p.get("categories") or {}
         created_ms = p.get("createdAt")
         posted_at = (
-            datetime.fromtimestamp(created_ms / 1000.0, tz=timezone.utc)
+            datetime.fromtimestamp(created_ms / 1000.0, tz=UTC)
             if isinstance(created_ms, (int, float))
             else None
         )

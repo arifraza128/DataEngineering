@@ -19,7 +19,6 @@ from data_engineering.api_bridge.app import create_api_app
 from data_engineering.config.settings import Settings
 from data_engineering.loading.bulk_upsert import bulk_upsert_opportunities
 from data_engineering.sources.adzuna.connector import AdzunaConnector
-from data_engineering.sources.csv.connector import CsvJsonConnector
 from data_engineering.sources.greenhouse.connector import GreenhouseConnector
 from data_engineering.sources.lever.connector import LeverConnector
 from data_engineering.sources.rss.connector import RssFeedConnector

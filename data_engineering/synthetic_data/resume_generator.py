@@ -11,8 +11,9 @@ from __future__ import annotations
 import json
 import random
 import zipfile
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 from xml.sax.saxutils import escape
 
 from data_engineering.synthetic_data.taxonomies import DOMAINS, EDUCATION_LEVELS, LOCATIONS
@@ -56,8 +57,8 @@ def write_minimal_pdf(text: str, output_path: Path) -> None:
     objects = [
         b"1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n",
         b"2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n",
-        b"3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
-        b"/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj\n",
+        (b"3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+        b"/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj\n"),
         b"4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n",
         f"5 0 obj << /Length {len(stream_bytes)} >>\nstream\n".encode("ascii")
         + stream_bytes
@@ -135,7 +136,7 @@ class SyntheticResumeGenerator:
             quality_profile = RESUME_QUALITY_PROFILES[(idx - 1) % len(RESUME_QUALITY_PROFILES)]
             full_name = f"{rng.choice(FIRST_NAMES)} {rng.choice(LAST_NAMES)} (Synthetic {idx})"
             years_exp = rng.randint(0, 8)
-            loc, country, _ = rng.choice(LOCATIONS)
+            loc, _country, _ = rng.choice(LOCATIONS)
             all_skills = domain["skills"]
 
             if quality_profile == "skills_mismatch":

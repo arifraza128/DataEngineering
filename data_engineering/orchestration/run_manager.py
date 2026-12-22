@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from data_engineering.ingestion.extract import generate_run_id
 from data_engineering.schemas.ingestion_record import IngestionRunRecord, IngestionStatus
@@ -24,7 +24,7 @@ class RunManager:
         self._sequence += 1
         return IngestionRunRecord(
             runId=generate_run_id(sequence=self._sequence),
-            startedAt=datetime.now(timezone.utc),
+            startedAt=datetime.now(UTC),
             sources=sources,
             dataEnvironment=data_environment,
             dryRun=dry_run,
@@ -32,7 +32,7 @@ class RunManager:
         )
 
     def finish_run(self, run: IngestionRunRecord) -> IngestionRunRecord:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         run.endedAt = now
         run.durationSeconds = round((now - run.startedAt).total_seconds(), 4)
         if run.errors and run.recordsFetched == 0:

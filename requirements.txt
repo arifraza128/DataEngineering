@@ -1,9 +1,11 @@
 # Core data engineering & validation
 pydantic>=2.7.0
-pydantic-settings>=2.3.0
 python-dotenv>=1.0.1
 httpx>=0.27.0
 PyYAML>=6.0.1
+beautifulsoup4>=4.12.0
+python-dateutil>=2.9.0
+psutil>=5.9.0
 
 # Storage & Databases
 pymongo>=4.7.0

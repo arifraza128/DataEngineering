@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from collections import Counter
-from datetime import datetime, timezone
-from typing import Iterable
+from collections.abc import Iterable
+from datetime import UTC, datetime
 
 from data_engineering.schemas.opportunity import OpportunitySchema
 from data_engineering.storage.postgres_storage import PostgresAnalyticsStorage, SkillsDemand
@@ -29,7 +29,7 @@ def persist_skills_demand(
     *,
     snapshot_date: str | None = None,
 ) -> list[dict[str, int | str]]:
-    date_str = snapshot_date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    date_str = snapshot_date or datetime.now(UTC).strftime("%Y-%m-%d")
     trending = compute_trending_skills(opportunities, top_n=50)
     with warehouse.session() as sess:
         for item in trending:

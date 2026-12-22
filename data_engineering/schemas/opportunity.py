@@ -6,7 +6,7 @@ explicit enums, provenance tracking, link-risk status, and synthetic-data isolat
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from typing import Any
 from urllib.parse import urlparse
@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 def utc_now() -> datetime:
     """Return current timezone-aware UTC timestamp."""
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def ensure_utc(value: datetime | str | None) -> datetime | None:
@@ -31,8 +31,8 @@ def ensure_utc(value: datetime | str | None) -> datetime | None:
             raw = raw[:-1] + "+00:00"
         value = datetime.fromisoformat(raw)
     if value.tzinfo is None:
-        return value.replace(tzinfo=timezone.utc)
-    return value.astimezone(timezone.utc)
+        return value.replace(tzinfo=UTC)
+    return value.astimezone(UTC)
 
 
 class OpportunityCategory(str, Enum):

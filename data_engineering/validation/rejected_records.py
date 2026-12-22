@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -29,7 +29,7 @@ class RejectedRecordQuarantine:
                 "runId": run_id,
                 "sourceId": source_id,
                 "sourceOpportunityId": raw_record.get("sourceOpportunityId"),
-                "rejectedAt": datetime.now(timezone.utc).isoformat(),
+                "rejectedAt": datetime.now(UTC).isoformat(),
                 "reasons": reasons,
                 "record": raw_record,
             }

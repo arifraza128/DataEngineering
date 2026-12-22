@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from typing import Any
 
@@ -23,7 +23,7 @@ class IngestionRunRecord(BaseModel):
     model_config = ConfigDict(use_enum_values=True)
 
     runId: str
-    startedAt: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    startedAt: datetime = Field(default_factory=lambda: datetime.now(UTC))
     endedAt: datetime | None = None
     durationSeconds: float = 0.0
     sources: list[str] = Field(default_factory=list)

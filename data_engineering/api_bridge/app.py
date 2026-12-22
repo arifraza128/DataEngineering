@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
@@ -173,7 +173,7 @@ def create_api_app(
         doc = {
             "userId": req.userId,
             "opportunityId": req.opportunityId,
-            "savedAt": datetime.now(timezone.utc).isoformat(),
+            "savedAt": datetime.now(UTC).isoformat(),
         }
         opp_store.db["user_bookmarks"].insert_one(doc)
         return doc
@@ -190,7 +190,7 @@ def create_api_app(
             "opportunityId": req.opportunityId,
             "status": req.status,
             "notes": req.notes,
-            "appliedAt": datetime.now(timezone.utc).isoformat(),
+            "appliedAt": datetime.now(UTC).isoformat(),
         }
         opp_store.db["user_applications"].insert_one(doc)
         return doc

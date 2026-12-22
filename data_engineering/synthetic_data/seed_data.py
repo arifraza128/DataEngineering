@@ -5,7 +5,9 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from data_engineering.synthetic_data.job_description_generator import SyntheticJobDescriptionGenerator
+from data_engineering.synthetic_data.job_description_generator import (
+    SyntheticJobDescriptionGenerator,
+)
 from data_engineering.synthetic_data.opportunity_generator import SyntheticOpportunityGenerator
 from data_engineering.synthetic_data.resume_generator import SyntheticResumeGenerator
 

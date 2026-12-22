@@ -8,7 +8,6 @@ from data_engineering.schemas.opportunity import (
     WorkMode,
 )
 
-
 CATEGORY_ALIASES: dict[str, OpportunityCategory] = {
     "full_time_job": OpportunityCategory.FULL_TIME_JOB,
     "full-time": OpportunityCategory.FULL_TIME_JOB,

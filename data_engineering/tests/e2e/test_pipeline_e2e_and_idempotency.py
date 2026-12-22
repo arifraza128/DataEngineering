@@ -4,8 +4,7 @@ from __future__ import annotations
 
 import tempfile
 import unittest
-from datetime import datetime, timezone
-from typing import Iterator
+from collections.abc import Iterator
 
 from data_engineering.fraud_detection.link_detector_client import JobLinkDetectorClient
 from data_engineering.ingestion.source_manager import SourceManager

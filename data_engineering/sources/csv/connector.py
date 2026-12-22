@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import csv
 import json
+from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 from data_engineering.sources.base import BaseSourceConnector, RawOpportunityEnvelope
-
 
 DEFAULT_FIELD_MAP: dict[str, list[str]] = {
     "sourceOpportunityId": ["sourceOpportunityId", "id", "job_id", "opportunity_id", "uid"],

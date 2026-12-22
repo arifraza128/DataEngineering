@@ -9,7 +9,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from data_engineering.config.settings import get_settings
@@ -53,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
 
     since_dt: datetime | None = None
     if args.date:
-        since_dt = datetime.strptime(args.date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        since_dt = datetime.strptime(args.date, "%Y-%m-%d").replace(tzinfo=UTC)
 
     selected_sources: list[str] = list(args.sources or [])
 

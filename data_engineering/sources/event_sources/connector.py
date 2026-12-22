@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from datetime import datetime
-from typing import Any, Iterator
+from typing import Any
 
 from data_engineering.sources.base import BaseSourceConnector, RawOpportunityEnvelope
 
@@ -25,7 +26,6 @@ class EventSourceConnector(BaseSourceConnector):
         since: datetime | None = None,
         category: str | None = None,
     ) -> Iterator[RawOpportunityEnvelope]:
-        count = 0
         for idx, rec in enumerate(self._records, start=1):
             yield RawOpportunityEnvelope(
                 source_id=self.source_id,
@@ -37,8 +37,7 @@ class EventSourceConnector(BaseSourceConnector):
                 is_synthetic=bool(rec.get("isSynthetic", False)),
                 data_environment=str(rec.get("dataEnvironment", "production")),
             )
-            count += 1
-            if limit is not None and count >= limit:
+            if limit is not None and idx >= limit:
                 return
 
     def map_to_canonical_dict(self, envelope: RawOpportunityEnvelope) -> dict[str, Any]:

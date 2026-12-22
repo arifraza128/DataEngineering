@@ -7,12 +7,11 @@ enabled/disabled toggles, and last execution timestamps.
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from collections.abc import Iterable
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Iterable
 
 from data_engineering.schemas.source_record import SourceConfig, SourceType
-
 
 DEFAULT_SOURCES: list[SourceConfig] = [
     SourceConfig(
@@ -177,13 +176,13 @@ class SourceRegistry:
 
     def record_success(self, source_id: str, when: datetime | None = None) -> None:
         if source_id in self._sources:
-            self._sources[source_id].lastSuccessfulExecution = when or datetime.now(timezone.utc)
+            self._sources[source_id].lastSuccessfulExecution = when or datetime.now(UTC)
             self._sources[source_id].lastErrorMessage = None
             self._persist_if_configured()
 
     def record_failure(self, source_id: str, error_message: str, when: datetime | None = None) -> None:
         if source_id in self._sources:
-            self._sources[source_id].lastFailure = when or datetime.now(timezone.utc)
+            self._sources[source_id].lastFailure = when or datetime.now(UTC)
             self._sources[source_id].lastErrorMessage = error_message[:500]
             self._persist_if_configured()
 

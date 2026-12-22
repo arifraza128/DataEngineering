@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from collections import Counter
-from datetime import datetime, timezone
-from typing import Any, Iterable
+from collections.abc import Iterable
+from datetime import UTC, datetime
+from typing import Any
 
 from data_engineering.schemas.opportunity import OpportunitySchema
 from data_engineering.storage.postgres_storage import (
@@ -52,7 +53,7 @@ def persist_opportunity_snapshot(
 ) -> dict[str, Any]:
     """Persist daily snapshot, category stats, and location stats into SQLAlchemy warehouse."""
     items = list(opportunities)
-    date_str = snapshot_date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    date_str = snapshot_date or datetime.now(UTC).strftime("%Y-%m-%d")
     summary = compute_opportunity_analytics(items)
 
     with warehouse.session() as sess:

@@ -2,12 +2,17 @@
 
 from __future__ import annotations
 
-from typing import Any, Iterable
+from collections.abc import Iterable
+from typing import Any
 
 from data_engineering.deduplication.similarity_matching import DuplicateRecord
 from data_engineering.loading.bulk_upsert import BulkUpsertSummary, bulk_upsert_opportunities
 from data_engineering.schemas.ingestion_record import IngestionRunRecord
-from data_engineering.schemas.opportunity import LinkRiskStatus, OpportunitySchema, OpportunityStatus
+from data_engineering.schemas.opportunity import (
+    LinkRiskStatus,
+    OpportunitySchema,
+    OpportunityStatus,
+)
 from data_engineering.storage.mongodb_storage import MongoOpportunityStore
 
 
@@ -15,12 +20,7 @@ def is_eligible_for_publication(opp: OpportunitySchema) -> bool:
     """Enforce publication policy: never publish quarantined or potentially risky records."""
     if opp.status == OpportunityStatus.QUARANTINED.value:
         return False
-    if opp.linkRiskStatus in {
-        LinkRiskStatus.POTENTIALLY_RISKY.value,
-        LinkRiskStatus.MANUAL_REVIEW.value,
-    }:
-        return False
-    return True
+    return opp.linkRiskStatus not in {LinkRiskStatus.POTENTIALLY_RISKY.value, LinkRiskStatus.MANUAL_REVIEW.value}
 
 
 class OpportunityLoader:

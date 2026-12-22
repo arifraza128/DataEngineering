@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy import DateTime, Float, Integer, String, create_engine
@@ -24,7 +24,7 @@ class OpportunityDailySnapshot(AnalyticsBase):
     active_opportunities: Mapped[int] = mapped_column(Integer, default=0)
     expired_opportunities: Mapped[int] = mapped_column(Integer, default=0)
     quarantined_opportunities: Mapped[int] = mapped_column(Integer, default=0)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(UTC))
 
 
 class OpportunityCategoryStat(AnalyticsBase):
@@ -68,7 +68,7 @@ class PipelineExecutionStat(AnalyticsBase):
     records_published: Mapped[int] = mapped_column(Integer, default=0)
     records_rejected: Mapped[int] = mapped_column(Integer, default=0)
     duplicates_detected: Mapped[int] = mapped_column(Integer, default=0)
-    executed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    executed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(UTC))
 
 
 class OpportunityLocationStat(AnalyticsBase):

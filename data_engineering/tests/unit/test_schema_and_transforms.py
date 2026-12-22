@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import unittest
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from pydantic import ValidationError
 
@@ -106,7 +106,7 @@ class TestSchemaAndTransforms(unittest.TestCase):
             "description": "Design distributed Python and PostgreSQL services for cloud scale.",
             "category": "full_time_job",
             "location": "Bengaluru",
-            "postedAt": datetime(2026, 6, 1, tzinfo=timezone.utc),
+            "postedAt": datetime(2026, 6, 1, tzinfo=UTC),
         }
         r1 = transform_opportunity(
             {**base, "sourceOpportunityId": "1", "applicationUrl": "https://jobs.novaloom.invalid/1"}

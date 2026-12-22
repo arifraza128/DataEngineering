@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Iterator
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Any, Iterator
+from datetime import UTC, datetime
+from typing import Any
 
 
 @dataclass
@@ -17,7 +18,7 @@ class RawOpportunityEnvelope:
     source_category: str
     source_opportunity_id: str
     payload: dict[str, Any]
-    fetched_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    fetched_at: datetime = field(default_factory=lambda: datetime.now(UTC))
     source_url: str | None = None
     is_synthetic: bool = False
     data_environment: str = "production"

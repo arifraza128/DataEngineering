@@ -14,13 +14,13 @@ Security guarantees:
 from __future__ import annotations
 
 import ipaddress
+from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
-from typing import Any, Callable
+from datetime import UTC, datetime
+from typing import Any
 from urllib.parse import urlparse
 
 import httpx
-
 
 BLOCKED_HOSTS = {"localhost", "127.0.0.1", "0.0.0.0", "::1", "metadata.google.internal"}
 SUSPICIOUS_URL_TOKENS = (
@@ -53,7 +53,7 @@ def validate_url_ssrf_safe(url: str) -> tuple[bool, str | None]:
     host = (parsed.hostname or "").lower()
     if not host:
         return False, "Missing hostname"
-    if host in BLOCKED_HOSTS or host.endswith(".local") or host.endswith(".internal"):
+    if host in BLOCKED_HOSTS or host.endswith((".local", ".internal")):
         return False, f"Blocked internal/loopback host: {host}"
     try:
         ip = ipaddress.ip_address(host)
@@ -85,7 +85,7 @@ class JobLinkDetectorClient:
 
     def predict(self, url: str) -> LinkPredictionResult:
         """Evaluate URL risk using the configured detector without fetching the URL itself."""
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         is_safe, reason = validate_url_ssrf_safe(url)
         if not is_safe:
             return LinkPredictionResult(

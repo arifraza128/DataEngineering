@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable, Iterator
 from datetime import datetime
-from typing import Any, Callable, Iterator
+from typing import Any
 
 import httpx
 
@@ -57,7 +58,7 @@ class GreenhouseConnector(BaseSourceConnector):
                 updated_at = job.get("updated_at")
                 if since and updated_at:
                     try:
-                        parsed = datetime.fromisoformat(updated_at.replace("Z", "+00:00"))
+                        parsed = datetime.fromisoformat(updated_at)
                         if parsed < since:
                             continue
                     except ValueError:

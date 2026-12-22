@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Any, Iterable
+from datetime import UTC, datetime
+from typing import Any
 
 from pymongo import UpdateOne
 from pymongo.errors import BulkWriteError
@@ -30,7 +31,7 @@ def bulk_upsert_opportunities(
     now: datetime | None = None,
 ) -> BulkUpsertSummary:
     """Upsert opportunities idempotently, preserving firstSeenAt and updating lastSeenAt."""
-    ts = now or datetime.now(timezone.utc)
+    ts = now or datetime.now(UTC)
     summary = BulkUpsertSummary()
     batch: list[UpdateOne] = []
 

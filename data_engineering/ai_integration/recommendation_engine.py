@@ -7,9 +7,10 @@ experience suitability, education eligibility, and active deadline availability.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Any, Iterable
+from datetime import UTC, datetime
+from typing import Any
 
 from data_engineering.transformation.skill_normalization import normalize_skill_list
 
@@ -56,7 +57,7 @@ def recommend_opportunities(
     now: datetime | None = None,
 ) -> list[RecommendationItem]:
     """Rank opportunities for a candidate with transparent per-factor explanations."""
-    ts = now or datetime.now(timezone.utc)
+    ts = now or datetime.now(UTC)
     cand_skills_list, _ = normalize_skill_list(profile.skills)
     cand_skills = {s.lower(): s for s in cand_skills_list}
     pref_locs = {loc.lower() for loc in profile.preferredLocations}
@@ -113,7 +114,7 @@ def recommend_opportunities(
             deadline_score = 0.0
         elif isinstance(deadline, str) and deadline:
             try:
-                dt = datetime.fromisoformat(deadline.replace("Z", "+00:00"))
+                dt = datetime.fromisoformat(deadline)
                 if dt < ts:
                     deadline_score = 0.0
             except ValueError:

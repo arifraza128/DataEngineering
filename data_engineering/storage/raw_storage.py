@@ -13,9 +13,10 @@ from __future__ import annotations
 
 import gzip
 import json
-from datetime import datetime, timezone
+from collections.abc import Iterable
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 
 class LocalDataLakeStorage:
@@ -25,7 +26,7 @@ class LocalDataLakeStorage:
         self.root = Path(root_dir) / "job-master-data"
 
     def _date_partition(self, dt: datetime | None = None) -> Path:
-        ts = (dt or datetime.now(timezone.utc)).astimezone(timezone.utc)
+        ts = (dt or datetime.now(UTC)).astimezone(UTC)
         return Path(f"year={ts.year:04d}") / f"month={ts.month:02d}" / f"day={ts.day:02d}"
 
     def _write_jsonl_gz(self, path: Path, records: Iterable[dict[str, Any]]) -> int:
@@ -102,8 +103,10 @@ class LocalDataLakeStorage:
                 pq_path = target.with_suffix("").with_suffix(".parquet")
                 df = pd.json_normalize(materialized)
                 df.to_parquet(pq_path, index=False)
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:  # noqa: BLE001
+                import logging
+
+                logging.getLogger(__name__).debug("Parquet export skipped: %s", exc)
         return target, count
 
     def write_metadata(self, subdir: str, filename: str, payload: dict[str, Any]) -> Path:

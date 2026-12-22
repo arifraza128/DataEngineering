@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from typing import Iterable
+from collections.abc import Iterable
 
 # Explicit synonym dictionary; never merges unrelated skills
 SKILL_SYNONYMS: dict[str, str] = {

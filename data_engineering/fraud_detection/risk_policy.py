@@ -5,7 +5,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from data_engineering.fraud_detection.link_detector_client import LinkPredictionResult
-from data_engineering.schemas.opportunity import LinkRiskStatus, OpportunitySchema, OpportunityStatus
+from data_engineering.schemas.opportunity import (
+    LinkRiskStatus,
+    OpportunitySchema,
+    OpportunityStatus,
+)
 
 
 @dataclass

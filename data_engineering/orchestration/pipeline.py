@@ -168,7 +168,7 @@ class JobMasterPipeline:
                 run.runId,
                 [o.model_dump(mode="json") for o in eligible_opps],
             )
-            upsert_summary, quarantined_opps = self.loader.load_opportunities(unique_opps)
+            upsert_summary, _quarantined_opps = self.loader.load_opportunities(unique_opps)
             run.upserted = upsert_summary.upserted
             run.updated = upsert_summary.updated
             run.published = len(eligible_opps) - upsert_summary.failed

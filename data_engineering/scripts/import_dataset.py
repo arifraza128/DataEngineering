@@ -11,12 +11,11 @@ import argparse
 import csv
 import json
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from data_engineering.sources.csv.connector import CsvJsonConnector
-
 
 DATASET_LICENSE_NOTES: dict[str, dict[str, Any]] = {
     "huggingface_25k_jobs": {
@@ -111,7 +110,7 @@ def inspect_dataset_file(file_path: Path | str, sample_size: int = 5000) -> dict
     }
     return {
         "file": str(path),
-        "inspectedAt": datetime.now(timezone.utc).isoformat(),
+        "inspectedAt": datetime.now(UTC).isoformat(),
         "totalRows": total_rows,
         "profiledRows": profiled,
         "columns": sorted(columns.keys()),
@@ -161,7 +160,7 @@ def import_authorized_dataset(
         "datasetKey": dataset_key,
         "provenance": {
             "sourceFile": str(file_path),
-            "importedAt": datetime.now(timezone.utc).isoformat(),
+            "importedAt": datetime.now(UTC).isoformat(),
             "license": license_meta["license"],
             "attributionRequired": license_meta["attribution_required"],
             "note": license_meta["note"],

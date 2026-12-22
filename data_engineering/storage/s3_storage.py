@@ -5,8 +5,9 @@ from __future__ import annotations
 import gzip
 import io
 import json
-from datetime import datetime, timezone
-from typing import Any, Iterable
+from collections.abc import Iterable
+from datetime import UTC, datetime
+from typing import Any
 
 
 class S3DataLakeStorage:
@@ -39,7 +40,7 @@ class S3DataLakeStorage:
         return "/".join(clean)
 
     def _date_partition(self, dt: datetime | None = None) -> str:
-        ts = (dt or datetime.now(timezone.utc)).astimezone(timezone.utc)
+        ts = (dt or datetime.now(UTC)).astimezone(UTC)
         return f"year={ts.year:04d}/month={ts.month:02d}/day={ts.day:02d}"
 
     def _compress_jsonl(self, records: Iterable[dict[str, Any]]) -> tuple[bytes, int]:

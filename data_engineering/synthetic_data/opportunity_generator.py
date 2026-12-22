@@ -10,10 +10,11 @@ from __future__ import annotations
 
 import json
 import random
+from collections.abc import Iterator
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 from data_engineering.synthetic_data.taxonomies import (
     DOMAINS,
@@ -123,7 +124,7 @@ class SyntheticOpportunityGenerator:
     ) -> Iterator[list[dict[str, Any]]]:
         """Yield chunks of synthetic opportunity dicts without holding all records in RAM."""
         rng = random.Random(self.seed)
-        base_time = datetime.now(timezone.utc).replace(hour=12, minute=0, second=0, microsecond=0)
+        base_time = datetime.now(UTC).replace(hour=12, minute=0, second=0, microsecond=0)
         recent_complete: list[dict[str, Any]] = []
         global_idx = 0
         chunk: list[dict[str, Any]] = []
